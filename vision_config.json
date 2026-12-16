@@ -1,0 +1,29 @@
+{
+  "camera_index": 0,
+  "camera_width": 1280,
+  "camera_height": 720,
+  "crop": null,
+  "warmup_frames": 5,
+  "stable_frames_needed": 4,
+  "stable_diff_threshold": 4,
+  "stable_timeout_s": 3,
+  "min_brightness": 25,
+  "use_mock_camera": false,
+  "use_mock_model": true,
+  "model_path": "models/model.tflite",
+  "labels_path": "models/labels.txt",
+  "color_order": "RGB",
+  "normalization": "minus1_to_1",
+  "resize_mode": "center_crop",
+  "confidence_threshold": 0.7,
+  "probe": {
+    "wet_reading_is_low": true,
+    "conductive_threshold": 600,
+    "valid_min": 0,
+    "valid_max": 1023,
+    "contamination_rule_enabled": false
+  },
+  "save_captures": true,
+  "captures_folder": "captures",
+  "log_file": "vision_log.csv"
+}
