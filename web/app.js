@@ -16,8 +16,9 @@ function options(node,arr,placeholder){node.append(new Option(placeholder,''));a
 options($('expected'),names,'Choose expected');options($('actual'),[...names,'NO_BIN'],'Choose observed');
 for(const [key,label,,, ,dest] of scenarios){const b=el('button',label),dot=el('i');dot.style.background=colors[names.indexOf(dest)]||colors[4];b.prepend(dot);b.onclick=()=>action('inject',{scenario:key});$('scenarios').append(b)}
 $('machineBins').innerHTML=names.map((n,i)=>'<g transform="translate('+(112+i*62)+' 211)"><path d="M5 5h49l-5 42H10Z" fill="'+colors[i]+'" fill-opacity=".13" stroke="'+colors[i]+'"/><path d="M0 5h59" stroke="'+colors[i]+'" stroke-width="2"/><text x="29" y="32" text-anchor="middle" font-size="8" font-family="monospace" fill="'+colors[i]+'">'+n+'</text></g>').join('');
-$('theme').onclick=()=>{document.body.classList.toggle('dark');try{localStorage.setItem('resort-theme-v2',document.body.classList.contains('dark')?'dark':'light')}catch{}};
-try{if(localStorage.getItem('resort-theme-v2')==='dark')document.body.classList.add('dark')}catch{}
+function applyTheme(dark){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'☀':'☾';$('theme').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');document.querySelector('meta[name="theme-color"]').content=dark?'#0b1525':'#f7f9fc'}
+$('theme').onclick=()=>{const dark=!document.body.classList.contains('dark');applyTheme(dark);try{localStorage.setItem('resort-theme-v2',dark?'dark':'light')}catch{}};
+try{applyTheme(localStorage.getItem('resort-theme-v2')==='dark')}catch{applyTheme(false)}
 document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('active',x===a))});
 $('stop').onclick=()=>{if(!local||confirm('Stop and lock the sorter? Inspect the mechanism before recovery.'))action('stop')};
 $('recover').onclick=()=>{if(!local||confirm('Confirm the tray is clear and the mechanism is safe to re-arm.'))action('recover')};
