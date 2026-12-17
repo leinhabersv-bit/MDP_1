@@ -5,7 +5,7 @@ AI-assisted five-destination tabletop waste segregation. Designed for a five-mem
 https://mdp-1.vercel.app — browser-only simulation. No hardware access or measured AI accuracy. Select a synthetic sample, observe the process, log a practice observation, export CSV. The simulator resets on refresh.
 
 ## Local controller
-The Arduino communicates with Python over USB at 115200 baud. The UI uses a loopback-only HTTP server. The V3 Vision API, label mapping, configuration and audit records are in this repository. The exact model binaries and remaining QA/training utilities are supplied separately in RE-SORT_AI_V3_Integrated.zip; see models/release_manifest.json for checksums.
+The Arduino communicates with Python over USB at 115200 baud. The UI uses a loopback-only HTTP server. The V3 Vision API, label mapping, configuration and audit records are in this repository. The exact model binaries and any remaining release files are supplied separately in RE-SORT_AI_V3_Integrated.zip; see models/release_manifest.json for checksums.
 
 Python 3.11:
 ```
@@ -29,3 +29,5 @@ Perform 100 observed cycles, 20 per destination. Record failures, jams, interven
 
 ## V3 integration release
 91% classification on the reused 100-image validation set (84% original, 89% V2); 86% camera-only routing, four wrong non-reject commands at threshold 0.70. Official LiteRT and physical accuracy are unverified. The hosted dashboard remains a browser simulation. For the complete local package, extract the separately supplied V3 ZIP and run `python RE-SORT-V3/tools/install_overlay.py /path/to/MDP_1 --apply` from its parent directory. Review git diff before staging. The overlay preserves the website. Use `git add -f models/model.tflite models/model_original.tflite models/model_v2_89.tflite` to explicitly include the three binaries in a future commit.
+
+The repository includes evaluate.py and the original offline model audit and training scripts. Run the model-dependent tools only after copying the real binaries into models/. The independent validation and physical release gates remain outstanding.
