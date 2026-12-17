@@ -1,1 +1,2 @@
-Place the exported model.tflite and its corresponding labels.txt in this directory. Model not supplied. Verify label order and preprocessing against AI/ML #1's handover.
+# V3 model release
+The checked model binaries are in the separately supplied RE-SORT_AI_V3_Integrated.zip archive, not yet in GitHub. See release_manifest.json for SHA-256 checksums. The model uses the original output order, 224×224 RGB float32, bicubic stretch and normalization to [-1, 1]. V3 reached 91/100 classification and 86/100 camera-only routing at 0.70 on the reused validation set. Official LiteRT and independent physical tests remain pending. Keep hardware locked until calibration and model verification.

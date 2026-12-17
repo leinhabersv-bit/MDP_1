@@ -1,0 +1,77 @@
+{
+  "scope": "actual candidate weights, independent graph execution, production vision.py preprocessing/decision API, simulated board only",
+  "all_images_vision_api": {
+    "top1_correct": 91,
+    "total": 100,
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        16,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        18,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        18,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        19
+      ]
+    ],
+    "routing_correct_at_0_70": 86,
+    "wrong_nonreject_bin": 4,
+    "unnecessary_reject": 10
+  },
+  "representative_pipeline_cycles": [
+    {
+      "expected": "WET",
+      "command": "WET",
+      "status": "COMMANDED"
+    },
+    {
+      "expected": "PLASTIC",
+      "command": "PLASTIC",
+      "status": "COMMANDED"
+    },
+    {
+      "expected": "PAPER",
+      "command": "PAPER",
+      "status": "COMMANDED"
+    },
+    {
+      "expected": "METAL",
+      "command": "METAL",
+      "status": "COMMANDED"
+    },
+    {
+      "expected": "REJECT",
+      "command": "REJECT",
+      "status": "COMMANDED"
+    }
+  ],
+  "camera_failure_reject": "PASS",
+  "simulation_accuracy_hidden": "PASS",
+  "csv_persistence": "PASS"
+}

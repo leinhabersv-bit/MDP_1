@@ -1,0 +1,11 @@
+{
+  "release": "RE:SORT V3",
+  "archive": "RE-SORT_AI_V3_Integrated.zip",
+  "archive_sha256": "831187cefce7797384c1ac557d3525f16b58609e45a87dc320f81b78dcd8c810",
+  "models": {
+    "model.tflite": "d8821d7d5d1c5bad7bc3078a18e0c1c52ba9bcdd59c0fe08ca140c13fb263b6e",
+    "model_original.tflite": "dfefee8cbd7142d57514a73867c64533e042a304236a783360bdc76a1de01098",
+    "model_v2_89.tflite": "c80fb50e1340d72a87942441cb496c39ad856c0ff89f8d1884d0d04615245ddf"
+  },
+  "note": "Model binaries and complete training/QA utilities are in the separate V3 ZIP. They are not included in this commit."
+}

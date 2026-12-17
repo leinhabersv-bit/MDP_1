@@ -1,0 +1,5 @@
+0 Organic
+1 Plastic
+2 Paper
+3 Metals
+4 Other

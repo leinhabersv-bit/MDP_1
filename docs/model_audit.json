@@ -1,0 +1,149 @@
+{
+  "runtime": "independent PyTorch float32 graph audit; official LiteRT execution still required",
+  "dataset": "supplied validation split reused for candidate comparison; not independent final test",
+  "labels": [
+    "Organic",
+    "Plastic",
+    "Paper",
+    "Metals",
+    "Other"
+  ],
+  "train_images": 450,
+  "temperature": 1.5321394980265066,
+  "baseline": {
+    "top1_correct": 84,
+    "total": 100,
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        13,
+        1,
+        3,
+        1
+      ],
+      [
+        0,
+        2,
+        15,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        19,
+        0
+      ],
+      [
+        0,
+        2,
+        1,
+        0,
+        17
+      ]
+    ],
+    "routing_correct_at_0_70": 83,
+    "wrong_nonreject_bin": 8,
+    "unnecessary_reject": 9
+  },
+  "candidate": {
+    "top1_correct": 91,
+    "total": 100,
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        16,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        18,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        18,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        19
+      ]
+    ],
+    "routing_correct_at_0_70": 86,
+    "wrong_nonreject_bin": 4,
+    "unnecessary_reject": 10
+  },
+  "original_sha256": "dfefee8cbd7142d57514a73867c64533e042a304236a783360bdc76a1de01098",
+  "candidate_sha256": "d8821d7d5d1c5bad7bc3078a18e0c1c52ba9bcdd59c0fe08ca140c13fb263b6e",
+  "previous_candidate": {
+    "top1_correct": 89,
+    "total": 100,
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        14,
+        2,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        18,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        18,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        19
+      ]
+    ],
+    "routing_correct_at_0_70": 84,
+    "wrong_nonreject_bin": 5,
+    "unnecessary_reject": 11
+  },
+  "method": "99-unit ReLU head + constant bias unit; original backbone retained; training originals and horizontal flips; 5-fold training-only CV",
+  "train_cv_accuracy": 0.8933333333333333
+}

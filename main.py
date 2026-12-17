@@ -6,9 +6,9 @@ from transport import SerialTransport, SimTransport
 from dashboard import make_server
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--live',action='store_true');p.add_argument('--port',help='Arduino serial port, e.g. COM4 or /dev/ttyACM0');p.add_argument('--http-port',type=int,default=8765);p.add_argument('--no-browser',action='store_true');p.add_argument('--calibration-confirmed',action='store_true',help='EEE verified firmware geometry, IR, wiring and probe configuration');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--live',action='store_true');p.add_argument('--model-verified',action='store_true',help='Confirm official LiteRT validation and physical tray tests for the selected model');p.add_argument('--port',help='Arduino serial port, e.g. COM4 or /dev/ttyACM0');p.add_argument('--http-port',type=int,default=8765);p.add_argument('--no-browser',action='store_true');p.add_argument('--calibration-confirmed',action='store_true',help='EEE verified firmware geometry, IR, wiring and probe configuration');a=p.parse_args()
     if a.live:
-        if not a.port or not a.calibration_confirmed:p.error('Live requires --port and --calibration-confirmed')
+        if not a.port or not a.calibration_confirmed or not a.model_verified:p.error('Live requires --port, --calibration-confirmed and --model-verified')
         import vision
         cfg=vision.get_config()
         if cfg['use_mock_model'] or cfg['use_mock_camera']:p.error('Disable both mock flags before live mode')
